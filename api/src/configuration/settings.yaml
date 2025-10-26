@@ -1,0 +1,27 @@
+messages:
+  api:
+  module:
+    application:
+    business:
+    dataAccess:
+responses:
+  module:
+    application:
+      service:
+        success:
+          alive: Successfully. API is Alive.
+        error:
+          mapper: Mapping Error
+    business:
+    dataAccess:
+      service:
+        success:
+          created: Successfully created new entity.
+          read_found: Successfully found results.
+          updated: Successfully updated entity.
+          delete: Successfully deleted entity.
+        errors:
+          delete: Error deleting entity. Data not found.
+          updated: Error updating entity.
+        warnings:
+          read_not_found: Results not found.

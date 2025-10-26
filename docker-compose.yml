@@ -1,0 +1,36 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: api
+    ports:
+      - "8080:8000"
+    depends_on:
+      - mongo
+    networks:
+      - backend-net
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    volumes:
+      - ./api/src/configuration:/app/src/configuration
+
+  mongo:
+    build:
+      context: ./mongo
+      dockerfile: Dockerfile
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo/backups:/data/backup
+    networks:
+      - backend-net
+
+volumes:
+  mongo_data: {}
+
+networks:
+  backend-net:
+    driver: bridge
